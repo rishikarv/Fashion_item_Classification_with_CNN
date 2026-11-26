@@ -442,6 +442,9 @@ if uploaded_file is not None:
 
         # ---------------- PREDICTION RESULT ----------------
 
+       
+        # ---------------- PREDICTION RESULT ----------------
+
         st.markdown("---")
         st.markdown("### 🎯 Prediction Result")
 
@@ -450,6 +453,11 @@ if uploaded_file is not None:
             st.warning(
                 "Low confidence! The model is not sure about this image. "
                 "Please upload a clear Fashion-MNIST-style clothing image."
+            )
+
+            st.info(
+                "No reliable prediction available. "
+                "Please try another image."
             )
 
         else:
@@ -468,11 +476,11 @@ if uploaded_file is not None:
                 </div>
             </div>
             """, unsafe_allow_html=True)
-     
-        # ---------------- TOP 3 PREDICTIONS ----------------
+
+            # ---------------- TOP 3 PREDICTIONS ----------------
 
             st.markdown("### 🏆 Top 3 Predictions")
- 
+
             top_indices = np.argsort(prediction)[-3:][::-1]
 
             for index in top_indices:
