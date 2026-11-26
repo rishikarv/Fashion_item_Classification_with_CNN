@@ -471,20 +471,20 @@ if uploaded_file is not None:
      
         # ---------------- TOP 3 PREDICTIONS ----------------
 
-        st.markdown("### 🏆 Top 3 Predictions")
+            st.markdown("### 🏆 Top 3 Predictions")
+ 
+            top_indices = np.argsort(prediction)[-3:][::-1]
 
-        top_indices = np.argsort(prediction)[-3:][::-1]
+            for index in top_indices:
+                score = float(prediction[index])
 
-        for index in top_indices:
-            score = float(prediction[index])
+                st.markdown(
+                    f"**{class_names[index]} — {score * 100:.2f}%**"
+                )
 
-            st.markdown(
-                f"**{class_names[index]} — {score * 100:.2f}%**"
-            )
+                st.progress(score)
 
-            st.progress(score)
-
-        st.success("Prediction completed successfully!")
+            st.success("Prediction completed successfully!")
 
 
 else:
